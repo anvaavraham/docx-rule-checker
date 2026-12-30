@@ -19,8 +19,18 @@ from checker.validation import (
 )
 
 RULES_EXAMPLE = """\
+Example:
 The document must not contain any number that reveals the performance of the system.
 The document must not contain email addresses or phone numbers."""
+
+# The example must not look like text that the user has already written.
+STYLE = """<style>
+textarea::placeholder {
+    color: #a9b4c0 !important;
+    -webkit-text-fill-color: #a9b4c0 !important;
+    font-style: italic;
+}
+</style>"""
 
 
 def run_check(blocks, rules):
@@ -32,15 +42,16 @@ def run_check(blocks, rules):
 def start_testing():
     """Validate the input and start the check in the background."""
     state = st.session_state
+    file = state[f"file_{state.upload_number}"]
     state.error = state.report = None
     try:
-        if state.file is None:
+        if file is None:
             raise InputError("Please upload a Word document (.docx) first.")
         rules = make_rules(state.rules_text.splitlines())
         if not rules:
             raise InputError("Please write at least one rule.")
         check_script(rules)
-        blocks = read_docx(state.file, state.file.name)
+        blocks = read_docx(file, file.name)
     except InputError as error:
         state.error = str(error)
         return
@@ -49,9 +60,17 @@ def start_testing():
         "future": executor.submit(run_check, blocks, rules),
         "started": time.monotonic(),
         "rules": rules,
-        "file_name": state.file.name,
+        "file_name": file.name,
     }
     executor.shutdown(wait=False)
+
+
+def start_over():
+    """Clear the document, the rules and the results."""
+    state = st.session_state
+    state.error = state.report = None
+    state.rules_text = ""
+    state.upload_number += 1  # A new key gives an empty upload box.
 
 
 def wait_for_job(job, clock):
@@ -120,6 +139,10 @@ def show_report(report):
     result = report["result"]
     st.header("Results")
     st.text(f"{report['file_name']} - finished in {report['seconds']} seconds")
+    st.info(
+        "To change a rule, edit it in the box above and press Start testing again. "
+        "The document and the other rules stay as they are."
+    )
 
     for rule in report["rules"]:
         violations = [v for v in result.violations if v.rule.id == rule.id]
@@ -135,23 +158,34 @@ def show_report(report):
 
 
 def main():
-    st.set_page_config(page_title="Document Rule Checker", page_icon="📄")
+    st.set_page_config(page_title="Document Validation Checker", page_icon="📄")
     state = st.session_state
     for key in ("job", "error", "report"):
         state.setdefault(key, None)
+    state.setdefault("upload_number", 0)
     running = state.job is not None
 
-    st.title("Hello! 👋")
-    st.write("Upload a document, write your rules, and see where the document breaks them.")
+    st.html(STYLE)
+    st.title("Welcome to the Document Validation Checker")
+    st.write(
+        "This system checks whether a document violates rules that you define. Upload a "
+        "Word document, write your rules, and the system will show you what violates "
+        "each rule and where it was found."
+    )
+    st.write(
+        "To check another document with the same rules, simply upload it instead of the "
+        "current one. To begin again with new rules too, press **Start over with a new "
+        "document**."
+    )
 
-    st.file_uploader(
+    file = st.file_uploader(
         "1. Upload a Word document (.docx only)",
         type=["docx"],
-        key="file",
+        key=f"file_{state.upload_number}",
     )
-    if state.file is not None:
+    if file is not None:
         try:
-            read_docx(state.file, state.file.name)
+            read_docx(file, file.name)
             st.success("The file is a valid Word document.")
         except InputError as error:
             st.error(str(error))
@@ -165,7 +199,14 @@ def main():
     # Only the button is locked during a test. Locking the rules box in the same moment
     # that its new text is sent makes the browser show the previous text. Editing is
     # safe, because the running test keeps its own copy of the rules and the document.
-    st.button("Start testing", type="primary", on_click=start_testing, disabled=running)
+    with st.container(horizontal=True):
+        st.button(
+            "Start testing",
+            type="primary",
+            on_click=start_testing,
+            disabled=running,
+        )
+        st.button("Start over with a new document", on_click=start_over, disabled=running)
     st.caption("The text of the document and the rules are sent to an external AI model.")
 
     # One place for the clock, the error and the results, so that each replaces the last.
