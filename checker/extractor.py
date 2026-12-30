@@ -1,9 +1,14 @@
-"""Extract the text of a DOCX file as blocks: whole paragraphs and table rows."""
+"""Extract the text of a DOCX file as blocks: paragraphs, table rows and text boxes."""
 
 from dataclasses import dataclass
 
 from docx import Document
+from docx.oxml.ns import qn
 from docx.table import Table
+from docx.text.paragraph import Paragraph
+
+# Word stores a second copy of each text box here, for old versions of Word.
+OLD_WORD_COPY = "{http://schemas.openxmlformats.org/markup-compatibility/2006}Fallback"
 
 
 @dataclass
@@ -14,11 +19,22 @@ class Block:
     context: str = ""  # The first row of the table, for table rows.
 
 
+def text_boxes(element):
+    """Return the text of each text box that is attached to a paragraph or a table."""
+    texts = []
+    for box in element.iter(qn("w:txbxContent")):
+        if any(parent.tag == OLD_WORD_COPY for parent in box.iterancestors()):
+            continue
+        paragraphs = [Paragraph(p, None).text.strip() for p in box.iter(qn("w:p"))]
+        texts.append(" ".join(filter(None, paragraphs)))
+    return list(filter(None, texts))
+
+
 def extract_blocks(file):
     """Extract all blocks, in document order, from a path or a file object."""
     blocks = []
     section = "Start of document"
-    paragraph_number = table_number = 0
+    paragraph_number = table_number = box_number = 0
 
     def add(text, location, context=""):
         blocks.append(Block(f"B{len(blocks) + 1}", text, location, context))
@@ -30,18 +46,18 @@ def extract_blocks(file):
             for number, row in enumerate(rows, start=1):
                 context = f"First table row: {rows[0]}" if number > 1 else ""
                 add(row, f"{section}, table {table_number}, row {number}", context)
-            continue
+        elif text := item.text.strip():
+            if item.style.name.startswith("Heading"):
+                section = text
+                paragraph_number = 0
+                add(text, f"Heading: {text}")
+            elif item.style.name == "Title":
+                add(text, f"Heading: {text}")
+            else:
+                paragraph_number += 1
+                add(text, f"{section}, paragraph {paragraph_number}")
 
-        text = item.text.strip()
-        if not text:
-            continue
-        if item.style.name.startswith("Heading"):
-            section = text
-            paragraph_number = 0
-            add(text, f"Heading: {text}")
-        elif item.style.name == "Title":
-            add(text, f"Heading: {text}")
-        else:
-            paragraph_number += 1
-            add(text, f"{section}, paragraph {paragraph_number}")
+        for text in text_boxes(item._element):
+            box_number += 1
+            add(text, f"{section}, text box {box_number}")
     return blocks

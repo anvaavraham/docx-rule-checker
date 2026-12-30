@@ -30,6 +30,10 @@ textarea::placeholder {
     -webkit-text-fill-color: #a9b4c0 !important;
     font-style: italic;
 }
+.why {
+    color: #5f6b78;
+    font-size: 0.75rem;
+}
 </style>"""
 
 
@@ -133,6 +137,8 @@ def show_violation(violation):
             )
             if violation.block_text:
                 st.text(violation.text)
+        if violation.why:
+            st.html(f'<div class="why">Why: {escape(violation.why)}</div>')
 
 
 def show_report(report):
@@ -177,6 +183,7 @@ def main():
         "current one. To begin again with new rules too, press **Start over with a new "
         "document**."
     )
+    st.caption("Below each result, the AI model briefly explains why it was chosen.")
 
     file = st.file_uploader(
         "1. Upload a Word document (.docx only)",

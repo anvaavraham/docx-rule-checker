@@ -7,6 +7,7 @@ from pathlib import Path
 
 from docx import Document
 from docx.shared import Pt
+from shapes import add_flowchart, add_text_box
 
 HERE = Path(__file__).resolve().parent
 
@@ -46,6 +47,10 @@ def build(source, target):
             document.add_paragraph(line[2:])
         elif line == "[[pagebreak]]":
             document.add_page_break()
+        elif line.startswith("[[textbox]] "):
+            add_text_box(document, line.removeprefix("[[textbox]] "))
+        elif line.startswith("[[flowchart]] "):
+            add_flowchart(document, *line.removeprefix("[[flowchart]] ").split(" | "))
         elif line.startswith("## "):
             document.add_heading(line[3:], level=2)
         elif line.startswith("# "):
