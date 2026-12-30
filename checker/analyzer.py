@@ -54,6 +54,8 @@ report violations of it. A rule that simply has no violations here is decidable.
 
 
 class ViolationDraft(BaseModel):
+    """One violation, as reported by the model."""
+
     rule_id: str = Field(description="Id of the violated rule, such as R1")
     block_id: str = Field(description="Id of the violating block, such as B12")
     text: str = Field(description="The violating text, copied exactly from the block")
@@ -61,12 +63,16 @@ class ViolationDraft(BaseModel):
 
 
 class ChunkReport(BaseModel):
+    """The answer of the model for one chunk, or for the whole document."""
+
     violations: list[ViolationDraft]
     undecidable_rule_ids: list[str] = Field(description="Rules that were not decided")
 
 
 @dataclass
 class Violation:
+    """One violation, ready to be shown to the user."""
+
     rule: Rule
     location: str
     text: str
@@ -77,12 +83,19 @@ class Violation:
 
 @dataclass
 class Result:
+    """The outcome of a whole check."""
+
     whole_document: bool  # False if the document was sent in chunks.
     violations: list[Violation]
     untested_rules: list[Rule]
 
     @property
     def untested_reason(self):
+        """Explain why rules were not tested.
+
+        Returns:
+            The message to show to the user.
+        """
         if self.whole_document:
             return (
                 "Not tested: this rule is unclear, or cannot be decided from the text of "
@@ -95,6 +108,15 @@ class Result:
 
 
 def format_blocks(title, blocks):
+    """Write blocks as text for the model, one per line.
+
+    Args:
+        title: The title above the blocks.
+        blocks: The Block objects to write.
+
+    Returns:
+        The text, with the id and location of each block.
+    """
     lines = [f"{title}:"]
     for block in blocks:
         note = f" <{block.context}>" if block.context else ""
@@ -103,6 +125,16 @@ def format_blocks(title, blocks):
 
 
 def build_messages(chunk, rules, whole_document):
+    """Build the messages of one model call.
+
+    Args:
+        chunk: The Chunk to check.
+        rules: All the Rule objects.
+        whole_document: True if the chunk holds the whole document.
+
+    Returns:
+        A list with the system message and the user message.
+    """
     parts = ["RULES:\n" + "\n".join(f"[{rule.id}] {rule.text}" for rule in rules)]
     if chunk.before:
         parts.append(format_blocks("CONTEXT ONLY (before)", chunk.before))
@@ -120,7 +152,23 @@ def analyze(
     whole_document_max_words=WHOLE_DOCUMENT_MAX_WORDS,
     **chunk_options,
 ):
-    """Return the violations. If any call fails, the whole check fails."""
+    """Check the document against all the rules.
+
+    If any call fails, the whole check fails, so partial results are never returned.
+
+    Args:
+        blocks: All the blocks of the document, in order.
+        rules: The Rule objects to check.
+        model: A model that answers with a ChunkReport.
+        whole_document_max_words: Longer documents are sent in chunks.
+        **chunk_options: Passed on to make_chunks.
+
+    Returns:
+        A Result object.
+
+    Raises:
+        RuntimeError: If the model gave no answer or reported an unknown rule.
+    """
     whole = sum(map(count_words, blocks)) <= whole_document_max_words
     chunks = [Chunk(blocks)] if whole else make_chunks(blocks, **chunk_options)
     reports = model.batch(
@@ -158,9 +206,25 @@ def analyze(
 
 
 def is_quote(quote, text):
-    """Check that the text contains the quote, ignoring case, spacing and quote style."""
+    """Check that a text contains a quote, ignoring case, spacing and quote style.
+
+    Args:
+        quote: The text that the model reported.
+        text: The text of the block where it should be.
+
+    Returns:
+        True if the quote was found.
+    """
 
     def normalize(value):
+        """Remove the differences that do not matter.
+
+        Args:
+            value: The text to simplify.
+
+        Returns:
+            The text in lowercase, with plain quotes and single spaces.
+        """
         value = re.sub("[\u2018\u2019]", "'", value)
         value = re.sub("[\u201c\u201d]", '"', value)
         return " ".join(value.casefold().split())

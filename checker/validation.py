@@ -21,16 +21,31 @@ class InputError(Exception):
 
 
 class RuleLanguage(BaseModel):
+    """The language of one rule, as named by the model."""
+
     rule_id: str = Field(description="Id of the rule, such as R1")
     language: str = Field(description="Name of the language, such as English")
 
 
 class LanguageReport(BaseModel):
+    """The answer of the model to the language check."""
+
     rules: list[RuleLanguage]
 
 
 def read_docx(file, name):
-    """Return the blocks of an uploaded file, or raise InputError."""
+    """Check an uploaded file and extract its text.
+
+    Args:
+        file: The uploaded file object.
+        name: The name of the file, used to check its type.
+
+    Returns:
+        A list of Block objects.
+
+    Raises:
+        InputError: If the file is not a valid Word document or has no text.
+    """
     if not name.lower().endswith(".docx"):
         raise InputError("Wrong file type. Please upload a Word document (.docx).")
     try:
@@ -49,6 +64,12 @@ def has_foreign_script(text):
     """Detect words in non-Latin scripts, such as Hebrew or Russian.
 
     Single letters are allowed because of symbols such as μ and Ω.
+
+    Args:
+        text: The text of a rule.
+
+    Returns:
+        True if the text has at least two such letters in a row.
     """
     marked = "".join(
         "x" if c.isalpha() and not unicodedata.name(c, "").startswith("LATIN") else " "
@@ -58,12 +79,28 @@ def has_foreign_script(text):
 
 
 def check_script(rules):
-    """Fast local check that needs no model."""
+    """Reject rules in non-Latin scripts. This is a local check without a model.
+
+    Args:
+        rules: The list of Rule objects to check.
+
+    Raises:
+        InputError: If a rule is not written in Latin letters.
+    """
     _reject([rule for rule in rules if has_foreign_script(rule.text)])
 
 
 def check_language(rules, model):
-    """Find rules in other languages that use Latin letters, such as French."""
+    """Reject rules in other languages that use Latin letters, such as French.
+
+    Args:
+        rules: The list of Rule objects to check.
+        model: A model that answers with a LanguageReport.
+
+    Raises:
+        InputError: If a rule is not in English.
+        RuntimeError: If the model gave no answer.
+    """
     listing = "\n".join(f"[{rule.id}] {rule.text}" for rule in rules)
     report = model.invoke([SystemMessage(LANGUAGE_PROMPT), HumanMessage(listing)])
     if not isinstance(report, LanguageReport):
@@ -77,6 +114,14 @@ def check_language(rules, model):
 
 
 def _reject(rules):
+    """Stop with a message that names the rules that are not in English.
+
+    Args:
+        rules: The rejected Rule objects. If the list is empty, nothing happens.
+
+    Raises:
+        InputError: If there is at least one rejected rule.
+    """
     if rules:
         numbers = ", ".join(rule.id.removeprefix("R") for rule in rules)
         raise InputError(

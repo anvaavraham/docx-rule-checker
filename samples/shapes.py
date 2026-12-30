@@ -20,12 +20,35 @@ BLUE, YELLOW = "DCEBF7", "FFF4CE"
 
 
 def position(x, y, width, height):
+    """Describe the place and size of a shape. All values are in inches.
+
+    Args:
+        x: Distance from the left edge of the drawing.
+        y: Distance from the top edge of the drawing.
+        width: Width of the shape.
+        height: Height of the shape.
+
+    Returns:
+        The XML text.
+    """
     x, y, width, height = (Inches(value) for value in (x, y, width, height))
     return f'<a:xfrm><a:off x="{x}" y="{y}"/><a:ext cx="{width}" cy="{height}"/></a:xfrm>'
 
 
 def shape(text, x, y, width, height, kind="rect", fill=BLUE, size=9, align="center"):
-    """A shape with text. Without a fill it is a plain label."""
+    """Create a shape with text. Without a fill it is a plain label.
+
+    Args:
+        text: The text inside the shape.
+        x, y, width, height: Place and size in inches.
+        kind: The Word name of the shape, such as rect or diamond.
+        fill: The background colour, or None for a label.
+        size: The font size in points.
+        align: The alignment of the text.
+
+    Returns:
+        The XML text.
+    """
     look = "<a:noFill/><a:ln><a:noFill/></a:ln>"
     if fill:
         look = (
@@ -46,6 +69,15 @@ def shape(text, x, y, width, height, kind="rect", fill=BLUE, size=9, align="cent
 
 
 def arrow(x, y, width, height):
+    """Create an arrow.
+
+    Args:
+        x, y: The start of the arrow, in inches.
+        width, height: How far it goes to the right and down, in inches.
+
+    Returns:
+        The XML text.
+    """
     return (
         '<wps:wsp><wps:cNvPr id="0" name="Arrow"/><wps:cNvCnPr/><wps:spPr>'
         f'{position(x, y, width, height)}<a:prstGeom prst="straightConnector1"><a:avLst/>'
@@ -55,7 +87,15 @@ def arrow(x, y, width, height):
 
 
 def add_drawing(document, content, prefix, kind, width, height):
-    """Add a paragraph that holds the drawing."""
+    """Add a paragraph that holds a drawing.
+
+    Args:
+        document: The python-docx document to add to.
+        content: The XML text of the shapes.
+        prefix: The XML prefix of the drawing type, wps or wpg.
+        kind: The full name of the drawing type.
+        width, height: The size of the drawing in inches.
+    """
     drawing_id = len(document.element.body) + 1
     paragraph = document.add_paragraph()
     paragraph._p.append(
@@ -73,12 +113,25 @@ def add_drawing(document, content, prefix, kind, width, height):
 
 
 def add_text_box(document, text):
+    """Add a yellow text box.
+
+    Args:
+        document: The python-docx document to add to.
+        text: The text inside the box.
+    """
     content = shape(text, 0, 0, 5.9, 0.55, fill=YELLOW, size=11, align="left")
     add_drawing(document, content, "wps", "wordprocessingShape", 5.9, 0.55)
 
 
 def add_flowchart(document, first, second, question, yes, no):
-    """Two steps, then a question with one step for each answer."""
+    """Add a flowchart: two steps, then a question with a step for each answer.
+
+    Args:
+        document: The python-docx document to add to.
+        first, second: The texts of the two steps.
+        question: The text of the question.
+        yes, no: The texts of the steps that follow each answer.
+    """
     width, height = 5.95, 2.15
     size = f'cx="{Inches(width)}" cy="{Inches(height)}"'
     parts = [

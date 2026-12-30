@@ -14,29 +14,50 @@ CONTEXT_BLOCKS = 2
 
 @dataclass
 class Chunk:
+    """Blocks to check in one model call, with their neighbours as context."""
+
     blocks: list[Block]
     before: list[Block] = field(default_factory=list)
     after: list[Block] = field(default_factory=list)
 
-    @property
-    def location(self):
-        first, last = self.blocks[0].location, self.blocks[-1].location
-        return first if first == last else f"{first} - {last}"
-
 
 def count_words(block):
+    """Count the words of a block, including its context.
+
+    Args:
+        block: The Block to count.
+
+    Returns:
+        The number of words.
+    """
     return len(f"{block.text} {block.context}".split())
 
 
 def is_heading(block):
+    """Tell whether a block is a heading.
+
+    Args:
+        block: The Block to look at.
+
+    Returns:
+        True if the block is a heading.
+    """
     return block.location.startswith("Heading:")
 
 
 def make_chunks(blocks, max_words=MAX_WORDS, context_blocks=CONTEXT_BLOCKS):
-    """Split blocks into chunks of up to max_words.
+    """Split the blocks of a long document into chunks.
 
     A chunk exceeds max_words only when it holds a single long block, with the
     headings directly above it.
+
+    Args:
+        blocks: All the blocks of the document, in order.
+        max_words: The largest number of words in a chunk.
+        context_blocks: How many blocks to attach as context on each side.
+
+    Returns:
+        A list of Chunk objects. Every block is in exactly one of them.
     """
     groups = []
     current = []

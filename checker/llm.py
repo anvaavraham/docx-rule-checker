@@ -8,7 +8,14 @@ FALLBACK_MODEL = "google_genai:gemini-3.5-flash-lite"
 
 
 def structured_model(schema):
-    """Return a model that answers with an instance of the pydantic schema."""
+    """Create the main model, with a second model as a fallback.
+
+    Args:
+        schema: The pydantic class that describes the answer.
+
+    Returns:
+        A model whose answers are objects of that class.
+    """
     load_dotenv()
     main = init_chat_model(model=MODEL).with_structured_output(schema)
     fallback = init_chat_model(model=FALLBACK_MODEL).with_structured_output(schema)

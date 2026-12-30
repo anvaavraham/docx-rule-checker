@@ -38,13 +38,27 @@ textarea::placeholder {
 
 
 def run_check(blocks, rules):
-    """Runs in a background thread, so that the page can show the elapsed time."""
+    """Check the language of the rules, and then the document.
+
+    Runs in a background thread, so that the page can show the elapsed time.
+
+    Args:
+        blocks: The blocks of the document.
+        rules: The Rule objects to check.
+
+    Returns:
+        A Result object.
+    """
     check_language(rules, llm.structured_model(LanguageReport))
     return analyze(blocks, rules, llm.structured_model(ChunkReport))
 
 
 def start_testing():
-    """Validate the input and start the check in the background."""
+    """Validate the input and start the check in the background.
+
+    Called when the user presses the button. Takes the input from the session state and
+    stores there either the running job or an error message.
+    """
     state = st.session_state
     file = state[f"file_{state.upload_number}"]
     state.error = state.report = None
@@ -70,7 +84,7 @@ def start_testing():
 
 
 def start_over():
-    """Clear the document, the rules and the results."""
+    """Clear the document, the rules and the results from the session state."""
     state = st.session_state
     state.error = state.report = None
     state.rules_text = ""
@@ -78,7 +92,12 @@ def start_over():
 
 
 def wait_for_job(job, clock):
-    """Show a running clock until the check ends, then store its outcome."""
+    """Show a running clock until the check ends, then store its outcome.
+
+    Args:
+        job: The running job that start_testing created.
+        clock: The place on the page where the clock is shown.
+    """
     while not job["future"].done():
         seconds = int(time.monotonic() - job["started"])
         clock.info(
@@ -109,7 +128,15 @@ def wait_for_job(job, clock):
 
 
 def highlight(text, quote):
-    """Return the block as safe HTML, with the quote marked."""
+    """Mark a quote inside a text.
+
+    Args:
+        text: The full text of the paragraph or table row.
+        quote: The part to mark.
+
+    Returns:
+        Safe HTML. If the quote is not found, nothing is marked.
+    """
     pattern = r"\s+".join(map(re.escape, quote.split()))
     match = re.search(pattern, text, re.IGNORECASE) if pattern else None
     if not match:
@@ -122,6 +149,11 @@ def highlight(text, quote):
 
 
 def show_violation(violation):
+    """Show one violation: its location, its text and the explanation.
+
+    Args:
+        violation: The Violation object to show.
+    """
     with st.container(border=True):
         if violation.block_text:
             st.html(
@@ -142,6 +174,11 @@ def show_violation(violation):
 
 
 def show_report(report):
+    """Show the results of a check, rule by rule.
+
+    Args:
+        report: A dictionary with the result, the rules, the file name and the time.
+    """
     result = report["result"]
     st.header("Results")
     st.text(f"{report['file_name']} - finished in {report['seconds']} seconds")
@@ -164,6 +201,7 @@ def show_report(report):
 
 
 def main():
+    """Build the page: the introduction, the input fields and the results."""
     st.set_page_config(page_title="Document Validation Checker", page_icon="📄")
     state = st.session_state
     for key in ("job", "error", "report"):
