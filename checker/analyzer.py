@@ -67,7 +67,7 @@ class Violation:
     rule: Rule
     location: str
     text: str
-    block_text: str  # The full paragraph or table row that contains the text.
+    block_text: str  # The full paragraph or table row. Empty if there is no such block.
     verified: bool  # False if the text was not found where the model said it is.
 
 
@@ -147,9 +147,7 @@ def analyze(
             else:
                 verified = draft.block_id == WHOLE_DOCUMENT
                 location = "Whole document" if verified else "Unknown location"
-                violations.append(
-                    Violation(rule, location, draft.text, draft.text, verified)
-                )
+                violations.append(Violation(rule, location, draft.text, "", verified))
     return Result(whole, violations, [rule for rule in rules if rule.id in untested])
 
 

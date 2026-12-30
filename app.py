@@ -25,7 +25,7 @@ The document must not contain email addresses or phone numbers."""
 
 def run_check(blocks, rules):
     """Runs in a background thread, so that the page can show the elapsed time."""
-    check_language(rules, llm.structured_model(LanguageReport, llm.SIMPLE_MODEL))
+    check_language(rules, llm.structured_model(LanguageReport))
     return analyze(blocks, rules, llm.structured_model(ChunkReport))
 
 
@@ -100,13 +100,20 @@ def highlight(text, quote):
 
 def show_violation(violation):
     with st.container(border=True):
-        st.html(
-            f"<small>{escape(violation.location)}</small>"
-            f"<p>{highlight(violation.block_text, violation.text)}</p>"
-        )
-        if not violation.verified:
-            st.warning("Unclear: this text was not found there. Please check it yourself.")
+        if violation.block_text:
+            st.html(
+                f"<small>{escape(violation.location)}</small>"
+                f"<p>{highlight(violation.block_text, violation.text)}</p>"
+            )
+        else:  # Something is missing from the document, so there is no text to mark.
             st.text(violation.text)
+        if not violation.verified:
+            st.warning(
+                "Unclear: the model reported this text, but it was not found there. "
+                "Please check it yourself."
+            )
+            if violation.block_text:
+                st.text(violation.text)
 
 
 def show_report(report):
