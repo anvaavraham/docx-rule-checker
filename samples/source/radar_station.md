@@ -15,7 +15,7 @@ SkyWarden is a transportable ground radar station that watches the airspace arou
 
 The document is written for operators, maintenance crews and integration engineers. It assumes a basic familiarity with radar terms but does not assume any previous experience with this station. Detailed procedures are given in separate manuals and are only summarised here.
 
-{runs} The maximum detection range is 5|0| km| against a light aircraft in clear weather.
+The maximum detection range is 50 km against a light aircraft in clear weather.
 
 The station is normally deployed as one of several sensors. It can also work alone when no command network is available, in which case all tracks are stored locally and can be exported when the connection returns.
 
@@ -32,7 +32,7 @@ The station is intended for the protection of fixed sites such as airfields, por
 
 The station consists of an antenna unit, a processing shelter, a power unit and an operator console. The antenna unit is mounted on a folding mast. The processing shelter contains the receivers, the signal processor and the network equipment. The power unit can be replaced by a mains connection when one is available on site.
 
-{footnote} The antenna completes a full rotation at a constant rate that is selected by the operator.|In fast mode the antenna rotates at 30 revolutions per minute.
+The antenna completes a full rotation at a constant rate that is selected by the operator. In fast mode the antenna rotates at 30 revolutions per minute.
 
 All assemblies are connected by armoured cables with keyed connectors, so that a cable cannot be inserted in the wrong socket. Each assembly reports its health to the console. A fault in one assembly is shown to the operator together with a recommended action.
 
@@ -45,15 +45,13 @@ All assemblies are connected by armoured cables with keyed connectors, so that a
 | Operator console | Displays the air picture | Shelter or remote
 | Power unit | Supplies conditioned power | Trailer
 
-{textbox} NOTE: The station can track up to 200 targets at the same time without loss of accuracy.
-
 ## 2.2 Signal Processing
 
 Received echoes are filtered to remove reflections from the ground, buildings and rain. The remaining echoes are compared between consecutive scans. An echo that behaves like a moving object is promoted to a track, and is given a number that stays with it until the object leaves the area.
 
 The classifier compares the behaviour of each track with a library of known patterns. It uses speed, height, manoeuvres and the shape of the echo. The result is a suggested class and a confidence level. The operator can always override the suggested class, and every override is recorded.
 
-{hardwrap} During the acceptance trials the station detected a small quadcopter at a distance of|twelve kilometres, which exceeded the requirement set by the customer.
+During the acceptance trials the station detected a small quadcopter at a distance of twelve kilometres, which exceeded the requirement set by the customer.
 
 The library can be updated from a removable drive. An update must be signed by the manufacturer, and the station rejects any file whose signature cannot be verified. The previous library is retained, so that an update can be reversed.
 
@@ -63,15 +61,15 @@ This chapter summarises the behaviour of the station under typical conditions. R
 
 | Mode | Parameter | Value
 | Long range | Update interval | 6 s
-| ^ | Range accuracy | 25 m
+| Long range | Range accuracy | 25 m
 | Short range | Update interval | 2 s
-| ^ | Range accuracy | 8 m
+| Short range | Range accuracy | 8 m
 
-{tracked} The minimum detection height is |150 m|60 m| above the local terrain.
+The minimum detection height is 60 m above the local terrain.
 
 Heavy rain reduces the distance at which small objects can be seen. The station measures the rain level continuously and adjusts its filters. When the reduction is significant, the console displays a weather warning and the affected sector is marked in a different colour.
 
-{break} Probability of detection:|better than 90 percent for approved target types.
+Probability of detection: better than 90 percent for approved target types.
 
 Performance is verified once a year with a calibrated target. The results are stored in the station log and compared with previous years. A gradual decline usually indicates wear in the antenna drive or contamination of the antenna cover.
 
@@ -87,7 +85,7 @@ Two operators are needed for continuous work. One operator watches the air pictu
 + Run the built-in test and confirm that no faults are reported.
 + Select the operating mode and start transmission.
 
-{runs} The station is ready for operation approx. |4.5| minutes after power is applied, i.e. once the built-in test ends.
+The station is ready for operation approx. 4.5 minutes after power is applied, i.e. once the built-in test ends.
 
 ## 4.2 Normal Operation
 
@@ -95,7 +93,7 @@ The console displays a map with the station in the centre. Tracks appear as symb
 
 Alarm zones are drawn directly on the map. When a track enters an alarm zone, the console sounds a tone and brings the track to the top of the list. The alarm remains active until an operator acknowledges it. Unacknowledged alarms are forwarded to the command centre.
 
-{pagebreak} When two stations are connected the combined picture covers an area of more than|7,500 square kilometres and is refreshed without operator action.
+When two stations are connected the combined picture covers an area of more than 7,500 square kilometres and is refreshed without operator action.
 
 ## 4.3 Shutdown
 
@@ -111,9 +109,9 @@ Maintenance is divided between the operators and a trained technician. Operators
 | Grease antenna drive | Every six months | Technician
 | Full calibration | Yearly | Technician
 
-{link} Spare parts are listed in the |online parts catalogue|, which also gives the lead time for each module.
+Spare parts are listed in the online parts catalogue, which also gives the lead time for each module.
 
-{nested} Antenna drive spare kit|Motor torque|85 Nm|Bearing life|20,000 h
+The spare kit for the antenna drive includes a motor with a torque of 85 Nm and a bearing with a life of 20,000 hours.
 
 Every maintenance action is recorded in the station log with the name of the person who performed it. The log cannot be edited after an entry has been confirmed. A correction is made by adding a new entry that refers to the original one.
 

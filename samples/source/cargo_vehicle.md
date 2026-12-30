@@ -15,7 +15,7 @@ MuleTrack is an unmanned ground vehicle that carries supplies over rough terrain
 
 This document describes the vehicle, its control station and its supporting equipment. It explains what the vehicle does, how it is prepared for a journey and how it is kept in good condition. It does not replace the operator manual or the maintenance manual.
 
-{runs} The vehicle carries a payload of up to 6|00 kg| on level ground.
+The vehicle carries a payload of up to 600 kg on level ground.
 
 The vehicle was designed around commercially available parts wherever possible. This decision simplifies the supply of spare parts and allows many repairs to be made in an ordinary workshop. Parts that are unique to the vehicle are marked in the parts list.
 
@@ -34,7 +34,7 @@ The system includes the vehicle, a portable control station and a charging trail
 
 The body of the vehicle is a welded steel frame with a flat cargo deck. Rails along both sides of the deck accept standard straps and containers. The drive motors are placed inside the wheels, which leaves the centre of the frame free for the batteries and the electronics.
 
-{footnote} The batteries are protected by a sealed housing and can be replaced in the field.|A full battery set stores 48 kWh of usable energy.
+The batteries are protected by a sealed housing and can be replaced in the field. A full battery set stores 48 kWh of usable energy.
 
 ## 2.1 Main Assemblies
 
@@ -51,11 +51,9 @@ The navigation computer combines satellite positioning, wheel sensors and images
 
 A map of the area is loaded before the journey. The operator marks a destination and any areas that must be avoided. The computer suggests a route, and the operator approves it or requests a different one. During the journey the vehicle updates the map with the obstacles that it encounters.
 
-{hardwrap} With a full battery set and a normal load the vehicle can travel a distance of|one hundred and twenty kilometres before it has to be recharged.
+With a full battery set and a normal load the vehicle can travel a distance of one hundred and twenty kilometres before it has to be recharged.
 
 The vehicle recognises people, vehicles, fences and holes. It keeps a safe distance from people at all times. When a person stands in the route, the vehicle stops, sounds a short tone and waits. It continues only after the route is clear.
-
-{textbox} CAUTION: The vehicle needs 9 metres to stop from full speed on a wet surface.
 
 # 3. Performance
 
@@ -63,15 +61,15 @@ The figures in this chapter were measured with a new vehicle on a prepared test 
 
 | Surface | Parameter | Value
 | Paved road | Top speed | 40 km/h
-| ^ | Energy use | 0.35 kWh/km
+| Paved road | Energy use | 0.35 kWh/km
 | Soft sand | Top speed | 12 km/h
-| ^ | Energy use | 0.90 kWh/km
+| Soft sand | Energy use | 0.90 kWh/km
 
-{tracked} The vehicle can climb a slope of |25 degrees|31 degrees| with a full load.
+The vehicle can climb a slope of 31 degrees with a full load.
 
 Cold weather reduces the energy that is available from the batteries. The battery housing includes a heater that is switched on before the journey begins. In hot weather the cooling fans run even when the vehicle is parked, and this is not a sign of a fault.
 
-{break} Water crossing depth:|no more than 0.7 m at walking speed.
+Water crossing depth: no more than 0.7 m at walking speed.
 
 The vehicle is stable with an evenly distributed load. A tall or uneven load raises the centre of gravity, and may cause the vehicle to refuse a route that crosses a side slope. The control station displays the estimated stability before the journey begins.
 
@@ -87,7 +85,7 @@ A single trained operator can supervise a journey. The operator does not steer t
 + Select the destination and review the suggested route.
 + Move all people away from the vehicle and approve the start.
 
-{runs} The radio link works up to approx. |8.5| km from the control station, e.g. in open terrain with no hills.
+The radio link works up to approx. 8.5 km from the control station, e.g. in open terrain with no hills.
 
 ## 4.2 During the Journey
 
@@ -95,7 +93,7 @@ The control station displays the position of the vehicle, the view from the fron
 
 If communication is lost, the vehicle continues to the next safe waiting point and stops there. It tries to restore the link at regular intervals. When the link cannot be restored, the vehicle returns along the route that it has already travelled, because this route is known to be passable.
 
-{pagebreak} A convoy of vehicles that follows a single leader can deliver a total load of|5 tonnes in one night without any driver in the area.
+A convoy of vehicles that follows a single leader can deliver a total load of 5 tonnes in one night without any driver in the area.
 
 ## 4.3 After the Journey
 
@@ -111,9 +109,9 @@ Regular maintenance prevents most failures. The vehicle counts its working hours
 | Inspect frame welds | Every six months | Technician
 | Replace brake pads | Yearly | Technician
 
-{link} Software updates are published on the |support website|, together with a list of the changes in each version.
+Software updates are published on the support website, together with a list of the changes in each version.
 
-{nested} Wheel motor replacement unit|Peak torque|1,100 Nm|Unit weight|38 kg
+The replacement wheel motor has a peak torque of 1,100 Nm and weighs 38 kg.
 
 Damaged batteries must be stored outdoors in the metal box that is supplied with the charging trailer. They must be returned to the supplier and must not be placed with ordinary waste. A battery that has been dropped is considered damaged even when no mark is visible.
 

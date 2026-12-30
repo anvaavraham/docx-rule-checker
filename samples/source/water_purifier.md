@@ -15,7 +15,7 @@ ClearSpring is a mobile unit that produces drinking water from rivers, lakes, we
 
 This document explains how the unit is built, how water passes through it and what the operators have to do. It is intended for site managers, operators and maintenance staff. Laboratory procedures for testing the water are described in a separate document.
 
-{runs} The unit produces 1|2,000 litres| of drinking water per hour from a fresh water source.
+The unit produces 12,000 litres of drinking water per hour from a fresh water source.
 
 The unit was developed after a series of floods in which clean water was the most urgent need. Interviews with relief teams showed that simple operation was more important than any other quality. For this reason, most of the process is automatic and the controls are kept to a minimum.
 
@@ -32,7 +32,7 @@ The unit is intended to supply drinking water to camps, hospitals and small town
 
 Water enters the unit through a floating intake and passes through four stages. Large particles are removed first, followed by fine particles, dissolved salts and finally bacteria and viruses. Clean water is stored in a flexible tank next to the container, from which it is distributed.
 
-{footnote} The intake pump is placed near the source and is connected to the container by a hose.|The pump can lift water to a height of 18 metres.
+The intake pump is placed near the source and is connected to the container by a hose. The pump can lift water to a height of 18 metres.
 
 The stages are arranged along one side of the container, and a service corridor runs along the other side. Every valve has a number that matches the diagram on the wall. Pipes are coloured according to their contents, so that untreated water cannot be confused with clean water.
 
@@ -50,11 +50,9 @@ A central controller starts and stops the pumps, opens the valves and measures t
 
 The controller compares each measurement with the permitted limits. If the quality of the water is not acceptable, the water is returned to the first stage and is not sent to the storage tank. The operator receives a message that describes the most likely cause.
 
-{hardwrap} In the last field trial the unit worked without interruption for a period of|forty-five days before the first filter had to be replaced.
+In the last field trial the unit worked without interruption for a period of forty-five days before the first filter had to be replaced.
 
 Measurements are stored inside the controller and can be copied to a removable drive. The local health authority may request these records. They include the time of each measurement, the name of the operator on duty and any alarm that was active.
-
-{textbox} IMPORTANT: The membranes work at a pressure of 60 bar. Release the pressure before opening any pipe.
 
 # 3. Performance
 
@@ -62,15 +60,15 @@ The amount of water that the unit can produce depends on the source. Muddy water
 
 | Source | Parameter | Value
 | River water | Energy use | 0.8 kWh per cubic metre
-| ^ | Recovery rate | 85 %
+| River water | Recovery rate | 85 %
 | Sea water | Energy use | 3.6 kWh per cubic metre
-| ^ | Recovery rate | 40 %
+| Sea water | Recovery rate | 40 %
 
-{tracked} The unit supplies enough water for a camp of |2,500 people|4,000 people| every day.
+The unit supplies enough water for a camp of 4,000 people every day.
 
 Low temperature makes water thicker and slows the passage through the membranes. In cold regions the container is heated, and the intake hose is covered with insulating material. The unit must be drained if it is switched off while frost is expected.
 
-{break} Removal of bacteria:|at least 99.99 percent in every operating mode.
+Removal of bacteria: at least 99.99 percent in every operating mode.
 
 The taste of the water may change when the source changes. This does not mean that the water is unsafe. A carbon filter improves the taste, and small amounts of minerals can be added after the desalination stage if the local authority requires it.
 
@@ -86,7 +84,7 @@ The unit can be operated by one person after a short course. A second person sho
 + Fill the system slowly and check every connection for leaks.
 + Start the automatic cycle and discard the first tank of water.
 
-{runs} Installation takes approx. |3.5| hours for a trained team, i.e. from arrival on site to the first clean water.
+Installation takes approx. 3.5 hours for a trained team, i.e. from arrival on site to the first clean water.
 
 ## 4.2 Daily Work
 
@@ -94,7 +92,7 @@ At the beginning of each shift the operator reads the messages on the screen, in
 
 The filters are washed automatically when they become blocked. During this process the production of water stops for a short time, and the storage tank continues to supply the users. The operator does not have to do anything unless the washing is repeated several times in one shift.
 
-{pagebreak} When three units are connected to a common tank the site can store a reserve of|90,000 litres and continue to supply water during repairs.
+When three units are connected to a common tank the site can store a reserve of 90,000 litres and continue to supply water during repairs.
 
 ## 4.3 Shutdown and Transport
 
@@ -110,9 +108,9 @@ The operator performs simple tasks, and a technician visits the site for the mor
 | Replace lamps | Yearly | Technician
 | Replace membranes | Every three years | Technician
 
-{link} Safety sheets for all chemicals can be found in the |chemical safety library|, sorted by the name of the product.
+Safety sheets for all chemicals can be found in the chemical safety library, sorted by the name of the product.
 
-{nested} High pressure pump service kit|Rated flow|15 cubic metres per hour|Seal life|8,000 h
+The service kit for the high pressure pump supports a flow of 15 cubic metres per hour, and its seals last 8,000 hours.
 
 Used filters may contain harmful bacteria. They must be placed in closed bags and removed in accordance with local rules. Ultraviolet lamps contain mercury and must be returned to a collection point. A broken lamp must be handled with gloves and a mask.
 
