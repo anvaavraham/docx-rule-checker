@@ -12,6 +12,9 @@ explanation of why it was chosen.
 
 a sentence such as "The maximum detection range is 50 km" is reported as a violation.
 
+The same check is also available as an [Agent Skill](#agent-skill) for agents such as Claude
+Code. It does not need an OpenAI key.
+
 ## Installation
 
 You need Python 3.12 and an [OpenAI API key](https://platform.openai.com/api-keys).
@@ -115,7 +118,40 @@ rules ------> check that they are in English ---------+
 | `checker/chunker.py` | Splits long documents |
 | `checker/analyzer.py` | The instructions for the model, and the check itself |
 | `checker/llm.py` | The models: `gpt-6.2-sol`, with `gemini-3.5-flash-lite` as a backup |
+| `skills/docx-rule-checker/` | The same check as an Agent Skill |
 | `samples/` | Four fictional demo documents, and the scripts that build them |
+
+## Agent Skill
+
+The folder `skills/docx-rule-checker` holds the same check as an Agent Skill. The agent does
+the checking itself, so no OpenAI key is needed. The skill needs Python with `python-docx`.
+
+To use it in Claude Code, copy the folder into `.claude/skills` in your project, or into
+`~/.claude/skills` to have it in every project. From the folder of this repository, in
+PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force .claude\skills
+Copy-Item -Recurse skills\docx-rule-checker .claude\skills\
+```
+
+On macOS or Linux:
+
+```bash
+mkdir -p .claude/skills
+cp -r skills/docx-rule-checker .claude/skills/
+```
+
+Then start a **new** Claude Code session in this folder, because skills are loaded when a
+session starts, and ask:
+
+```
+Use the docx-rule-checker skill. Check samples/water_purifier.docx against this rule: The document must not contain percentages.
+```
+
+Three violations should be found: "85 %", "40 %" and "99.99 percent".
+
+Other agents that support the `SKILL.md` format can load the same folder.
 
 ## What is checked
 
