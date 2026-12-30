@@ -3,3 +3,7 @@ venv/
 __pycache__/
 *.pyc
 CLAUDE.md
+~$*
+run_check.py
+archive/
+tests/
